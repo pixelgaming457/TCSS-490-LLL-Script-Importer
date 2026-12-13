@@ -75,7 +75,9 @@ Made by the agent, which I kept:
 2. Ran both samples through the fake `claude`. A stage direction that comes just before a new speaker (`(not looking up)` before MAYA's line) was attached to the previous speech. **Changed** the output so a direction leading into a speech starts that speech's block.
 3. Wrote 19 tests. One failed because the test was wrong, not the code: a bare `NO.` is only misread by LLL when it isn't the first beat of a speech. **Changed** the test, and made the "beat count differs" error name the beat LLL would misread.
 4. **Changed** how the CLI is found (`shutil.which`) so `claude.cmd` works on Windows.
-5. The agent's machine had no signed-in Claude Code, so the real model was not run there. **Next:** run it on my own machine on both samples and one script I'm really working on, then record the results below.
+5. **Moved to a new repo**, `TCSS-490-LLL-Script-Importer`. The first push put everything inside a `LLL-with-Script-Importer/` folder, so GitHub Pages showed a 404 (it only looks for `index.html` at the top of the repo). **Fixed** by moving the files to the top with `git mv`.
+6. **Ran the tests on my Windows laptop: 3 of 19 failed** with `WinError 193`. The checks were fine, but the tests start a fake `claude` written in Python, and Windows can't run a `.py` file directly. **Changed** the importer to start a `.py` stand-in through Python itself. Two more Windows fixes at the same time: the model's instructions are now passed as a file (`--system-prompt-file`), because a multi-line argument breaks when Windows runs `claude.cmd`, and text sent to and from `claude` is now always UTF-8, so curly quotes and other non-English characters survive.
+7. The agent's machine had no signed-in Claude Code, so the real model was not run there. **Next:** run it on my own machine on both samples and one script I'm really working on, then record the results below.
 
 ## Real runs
 

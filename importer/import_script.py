@@ -92,15 +92,18 @@ class ImportFailed(Exception):
 def call_model(raw: str, character: str | None, model: str | None, timeout: int) -> tuple[dict, dict]:
     """Run `claude -p` once. Returns (structured result, metadata)."""
     claude = os.environ.get("LLL_CLAUDE_BIN", "claude")
-    claude = shutil.which(claude) or claude  # finds claude.cmd on Windows too
-    system = PROMPT_FILE.read_text(encoding="utf-8")
+    if claude.endswith(".py"):
+        launcher = [sys.executable, claude]  # a Python stand-in (the tests); Windows can't run .py files directly
+    else:
+        launcher = [shutil.which(claude) or claude]  # finds claude.exe / claude.cmd on Windows
     hint = f"The actor plays {character}.\n" if character else ""
     message = f"{hint}Here is the raw script text, between the markers.\n<<<SCRIPT\n{raw}\nSCRIPT>>>\n"
-    cmd = [
-        claude, "-p",
+    cmd = launcher + [
+        "-p",
         "--output-format", "json",
-        "--json-schema", json.dumps(SCHEMA),
-        "--system-prompt", system,
+        "--json-schema", json.dumps(SCHEMA, separators=(",", ":")),
+        # The prompt is passed as a file, not as text: multi-line arguments break on Windows.
+        "--system-prompt-file", str(PROMPT_FILE),
         "--tools", "",                 # the model only reads and answers; no tools
         "--no-session-persistence",
     ]
@@ -108,8 +111,11 @@ def call_model(raw: str, character: str | None, model: str | None, timeout: int)
         cmd += ["--model", model]
     started = time.time()
     try:
-        proc = subprocess.run(cmd, input=message, capture_output=True, text=True, timeout=timeout)
-    except FileNotFoundError:
+        proc = subprocess.run(cmd, input=message, capture_output=True, text=True,
+                              encoding="utf-8", errors="replace", timeout=timeout)
+    except (FileNotFoundError, OSError) as e:
+        if not isinstance(e, FileNotFoundError):
+            raise ImportFailed(f"Could not start '{launcher[-1]}': {e}")
         raise ImportFailed(f"Could not find the Claude Code CLI ('{claude}'). Is Claude Code installed and on your PATH?")
     except subprocess.TimeoutExpired:
         raise ImportFailed(f"The model took longer than {timeout} s. Try a shorter excerpt or a larger --timeout.")

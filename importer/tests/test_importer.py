@@ -142,7 +142,7 @@ class CommandLine(unittest.TestCase):
         env = dict(os.environ, LLL_CLAUDE_BIN=str(HERE / "fake_claude.py"), FAKE_CLAUDE_ANSWER=str(fixture))
         p = subprocess.run([sys.executable, str(HERE.parent / "import_script.py"),
                             str(SAMPLES / "romeo_and_juliet_messy.txt"), "-t", "Balcony", "-o", out, *args],
-                           env=env, capture_output=True, text=True)
+                           env=env, capture_output=True, text=True, encoding="utf-8")
         return p, Path(out)
 
     def test_good_run_writes_piece(self):
@@ -169,14 +169,14 @@ class CommandLine(unittest.TestCase):
         p2 = subprocess.run([sys.executable, str(HERE.parent / "import_script.py"),
                              str(SAMPLES / "romeo_and_juliet_messy.txt"), "-t", "Balcony", "-c", "Juliet",
                              "-o", str(out), "--replay", str(out / "balcony.model.json")],
-                            env=env, capture_output=True, text=True)
+                            env=env, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(p2.returncode, 0, p2.stdout + p2.stderr)
 
     def test_missing_cli_is_a_clear_error(self):
         env = dict(os.environ, LLL_CLAUDE_BIN="/nonexistent/claude")
         p = subprocess.run([sys.executable, str(HERE.parent / "import_script.py"),
                             str(SAMPLES / "romeo_and_juliet_messy.txt"), "-o", tempfile.mkdtemp()],
-                           env=env, capture_output=True, text=True)
+                           env=env, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(p.returncode, 2)
         self.assertIn("Claude Code CLI", p.stderr)
 
