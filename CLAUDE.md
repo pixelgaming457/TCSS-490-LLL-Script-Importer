@@ -81,7 +81,7 @@ Made by the agent, which I kept:
 
 ## Real runs
 
-<!-- Add one line per real import: date, script, passed/failed, what the report said, and whether the model or the code was at fault. -->
+- 2026-12-13, Romeo and Juliet sample (Windows): PASSED in 13.3 s. 22 beats (18 Juliet), 98% of source words used. The model rejoined Juliet's first line, which the page had wrapped. The reported cost was $0.0957, covered by my Claude Code subscription. Loaded the .txt into LLL and rehearsed it: it transferred all lines perfectly, including Juliet's lines being hidden the moment it was added and also adding Romeo's lines as cues.
 
 # Importer reference
 
