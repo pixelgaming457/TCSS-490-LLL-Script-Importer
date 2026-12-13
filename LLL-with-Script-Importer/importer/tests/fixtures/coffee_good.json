@@ -1,0 +1,72 @@
+{
+  "scene": "INT. CORNER COFFEE SHOP - NIGHT",
+  "speakers": [
+    "MAYA",
+    "DEV"
+  ],
+  "speaker_aliases": [
+    {
+      "name": "MAYA",
+      "aliases": []
+    },
+    {
+      "name": "DEV",
+      "aliases": []
+    }
+  ],
+  "items": [
+    {
+      "kind": "direction",
+      "text": "Rain against the window. MAYA wipes the counter. The bell over the door rings. DEV enters, soaked."
+    },
+    {
+      "kind": "line",
+      "speaker": "MAYA",
+      "text": "We closed ten minutes ago."
+    },
+    {
+      "kind": "line",
+      "speaker": "DEV",
+      "text": "I know. I saw the sign."
+    },
+    {
+      "kind": "line",
+      "speaker": "DEV",
+      "text": "I came in anyway, which I realize is a choice."
+    },
+    {
+      "kind": "direction",
+      "text": "not looking up"
+    },
+    {
+      "kind": "line",
+      "speaker": "MAYA",
+      "text": "It's a bad one."
+    },
+    {
+      "kind": "line",
+      "speaker": "DEV",
+      "text": "Most of mine are."
+    },
+    {
+      "kind": "line",
+      "speaker": "DEV",
+      "text": "Can I just stand here until the rain stops?"
+    },
+    {
+      "kind": "line",
+      "speaker": "DEV",
+      "text": "I won't touch anything."
+    },
+    {
+      "kind": "direction",
+      "text": "Maya finally looks at him."
+    },
+    {
+      "kind": "line",
+      "speaker": "MAYA",
+      "text": "You're dripping on my floor."
+    }
+  ],
+  "notes": []
+}

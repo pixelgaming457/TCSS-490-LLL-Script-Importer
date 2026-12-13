@@ -1,0 +1,140 @@
+{
+  "scene": "ACT II. SCENE II. Capulet's orchard.",
+  "speakers": [
+    "JULIET",
+    "ROMEO"
+  ],
+  "speaker_aliases": [
+    {
+      "name": "JULIET",
+      "aliases": [
+        "Jul."
+      ]
+    },
+    {
+      "name": "ROMEO",
+      "aliases": [
+        "Rom."
+      ]
+    }
+  ],
+  "items": [
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "O Romeo, Romeo! wherefore art thou Romeo?"
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "Deny thy father and refuse thy name;"
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "Or, if thou wilt not, be but sworn my love,"
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "And I’ll no longer be a Capulet."
+    },
+    {
+      "kind": "direction",
+      "text": "Aside"
+    },
+    {
+      "kind": "line",
+      "speaker": "ROMEO",
+      "text": "Shall I hear more, or shall I speak at this?"
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "’Tis but thy name that is my enemy;"
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "Thou art thyself, though not a Montague."
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "What’s Montague? it is nor hand, nor foot,"
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "Nor arm, nor face, nor any other part"
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "Belonging to a man. O, be some other name!"
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "What’s in a name? that which we call a rose"
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "By any other name would smell as sweet;"
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "So Romeo would, were he not Romeo call’d,"
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "Retain that dear perfection which he owes"
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "Without that title. Romeo, doff thy name,"
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "And for that name which is no part of thee"
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "Take all myself."
+    },
+    {
+      "kind": "line",
+      "speaker": "ROMEO",
+      "text": "I take thee at thy word:"
+    },
+    {
+      "kind": "line",
+      "speaker": "ROMEO",
+      "text": "Call me but love, and I’ll be new baptiz’d;"
+    },
+    {
+      "kind": "line",
+      "speaker": "ROMEO",
+      "text": "Henceforth I never will be Romeo."
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "What man art thou that thus bescreen’d in night"
+    },
+    {
+      "kind": "line",
+      "speaker": "JULIET",
+      "text": "So stumblest on my counsel?"
+    }
+  ],
+  "notes": [
+    "The [Aside] direction belongs to Romeo's line; it is placed just before it."
+  ]
+}
